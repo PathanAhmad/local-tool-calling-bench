@@ -1,5 +1,7 @@
 # Do small local models actually call tools?
 
+[![tests](https://github.com/PathanAhmad/local-tool-calling-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/PathanAhmad/local-tool-calling-bench/actions/workflows/tests.yml)
+
 Four open models at five quantisations and sizes, 40 labelled cases, one laptop with a 4 GB graphics card. Everything here ran on that
 machine, and every number below came out of the runs in [`results/`](results/).
 
