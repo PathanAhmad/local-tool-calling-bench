@@ -33,13 +33,21 @@ class Timings(BaseModel):
 
 
 class AskResponse(BaseModel):
-    outcome: Literal["tool_call", "answer", "call_written_as_text"]
+    # invalid_arguments is its own outcome, not an error: the model answered, and what it produced
+    # cannot be run. Folding it into "tool_call" is how a string where a number belongs reaches
+    # production.
+    outcome: Literal["tool_call", "invalid_arguments", "answer", "call_written_as_text"]
     model: str
     tool_call: ToolCall | None = None
     answer: str | None = None
     # Set when the model described a call in prose instead of making one. Named rather than hidden,
     # because the caller gets something that looks right and executes nothing.
     text_call_evidence: list[str] = []
+    # Why a typed handler would reject the call. Non-empty only with outcome invalid_arguments.
+    argument_problems: list[str] = []
+    # Things worth a human's attention on a call that is otherwise runnable, such as an argument
+    # that appears in the tool's own documentation and nowhere in the question.
+    warnings: list[str] = []
     timings: Timings
     run_id: int
 
@@ -61,5 +69,6 @@ class ModelStats(BaseModel):
     runs: int
     tool_calls: int
     answers: int
+    invalid_argument_calls: int = 0
     calls_written_as_text: int
     median_tokens_per_s: float | None

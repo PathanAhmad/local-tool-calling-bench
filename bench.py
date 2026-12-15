@@ -17,17 +17,9 @@ HOST = "http://127.0.0.1:11434"
 OPTS = {"temperature": 0, "seed": 42, "num_ctx": 4096}
 TIMEOUT = 600
 
-TOOL_NAMES = ["get_policy", "search_claims", "convert_currency", "send_email"]
-# A call written into the prose instead of made. Each pattern is recorded with the hit so every one of
-# these can be read back and argued with; none of them is counted as a successful call.
-TEXT_CALL = [
-    ("xml_tag", re.compile(r"<\s*(tool_call|function_call|function|tool)\b", re.I)),
-    ("bracket_tag", re.compile(r"\[\s*(TOOL_CALL|FUNCTION_CALL)\b", re.I)),
-    ("json_name", re.compile(r'["\']name["\']\s*:\s*["\'](' + "|".join(TOOL_NAMES) + r')["\']')),
-    ("json_args", re.compile(r'["\'](arguments|parameters)["\']\s*:\s*\{')),
-    ("py_call", re.compile(r"\b(" + "|".join(TOOL_NAMES) + r")\s*\(")),
-    ("fence_json", re.compile(r"```(json|tool_code|python)?\s*\{[^`]*(" + "|".join(TOOL_NAMES) + r")", re.S)),
-]
+# The tool names and the written-as-text patterns live in one module, imported here and by the
+# service, so the two cannot report different things.
+from service.textcall import TOOL_NAMES, TEXT_CALL, text_call_evidence   # noqa: E402
 
 
 def post(path, payload):

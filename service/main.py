@@ -3,11 +3,12 @@
 Three endpoints that matter:
   POST /ask     ask the local model a question, with the tool schemas attached, and get a typed answer
   GET  /runs    what has been asked and what came back
-  GET  /stats   per model: how often it called a tool, answered, or wrote a call out as prose
+  GET  /stats   per model: how often it called a tool, produced a call that cannot be run, answered,
+                or wrote a call out as prose
 
-The third is the reason the other two exist. A model that writes its call as text looks fine in a demo
-and returns nothing executable in a pipeline, so that outcome is a first-class value here rather than
-an error nobody counts.
+The last two are the reason the other endpoints exist. A model that writes its call as text, or hands
+back a number as a string, looks fine in a demo and returns nothing executable in a pipeline, so both
+are first-class outcomes here rather than errors nobody counts.
 
 Run: uvicorn service.main:app --reload    (from the repository root)
 """
@@ -69,13 +70,15 @@ def stats():
     rows, speeds = db.stats()
     by_model: dict[str, dict] = {}
     for model, outcome, n in rows:
-        m = by_model.setdefault(model, {"runs": 0, "tool_call": 0, "answer": 0, "call_written_as_text": 0})
+        m = by_model.setdefault(model, {"runs": 0, "tool_call": 0, "invalid_arguments": 0,
+                                        "answer": 0, "call_written_as_text": 0})
         m["runs"] += n
         m[outcome] = m.get(outcome, 0) + n
     speed_by_model: dict[str, list[float]] = {}
     for model, tps in speeds:
         speed_by_model.setdefault(model, []).append(tps)
     return [ModelStats(model=k, runs=v["runs"], tool_calls=v["tool_call"], answers=v["answer"],
+                       invalid_argument_calls=v["invalid_arguments"],
                        calls_written_as_text=v["call_written_as_text"],
                        median_tokens_per_s=(round(st.median(speed_by_model[k]), 1)
                                             if speed_by_model.get(k) else None))
