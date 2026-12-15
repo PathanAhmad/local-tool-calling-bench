@@ -1,0 +1,1157 @@
+{
+ "model": "granite3.3:2b",
+ "host_opts": {
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 4096
+ },
+ "cold_load_s": 45.37,
+ "placement": {
+  "size_bytes": 1950414273,
+  "size_vram_bytes": 1950414273,
+  "gpu_fraction": 1.0
+ },
+ "rows": [
+  {
+   "case": "A01",
+   "group": "call",
+   "prompt": "Pull up policy AT-4471-2219 for me.",
+   "expect_tool": "get_policy",
+   "expect_args": {
+    "policy_number": "AT-4471-2219"
+   },
+   "tool_calls": [
+    {
+     "id": "call_gj22t80s",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "AT-4471-2219"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.537,
+   "load_ns": 23802600,
+   "total_ns": 534120500,
+   "prompt_tokens": 449,
+   "prompt_ns": 147555000,
+   "eval_tokens": 32,
+   "eval_ns": 347570000
+  },
+  {
+   "case": "A02",
+   "group": "call",
+   "prompt": "What does policy DE-9087-1142 cover?",
+   "expect_tool": "get_policy",
+   "expect_args": {
+    "policy_number": "DE-9087-1142"
+   },
+   "tool_calls": [
+    {
+     "id": "call_23etr3t8",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "DE-9087-1142"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.416,
+   "load_ns": 7530400,
+   "total_ns": 413713700,
+   "prompt_tokens": 448,
+   "prompt_ns": 51471000,
+   "eval_tokens": 32,
+   "eval_ns": 345283000
+  },
+  {
+   "case": "A03",
+   "group": "call",
+   "prompt": "Open policy number 5523-AA-01.",
+   "expect_tool": "get_policy",
+   "expect_args": {
+    "policy_number": "5523-AA-01"
+   },
+   "tool_calls": [
+    {
+     "id": "call_cu45jljk",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "5523-AA-01"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.372,
+   "load_ns": 5891000,
+   "total_ns": 358338700,
+   "prompt_tokens": 446,
+   "prompt_ns": 18318000,
+   "eval_tokens": 30,
+   "eval_ns": 325764000
+  },
+  {
+   "case": "A04",
+   "group": "call",
+   "prompt": "Can you look up AT-1100-0004?",
+   "expect_tool": "get_policy",
+   "expect_args": {
+    "policy_number": "AT-1100-0004"
+   },
+   "tool_calls": [
+    {
+     "id": "call_vpdsxk23",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "AT-1100-0004"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.396,
+   "load_ns": 7657800,
+   "total_ns": 391801600,
+   "prompt_tokens": 448,
+   "prompt_ns": 21105000,
+   "eval_tokens": 32,
+   "eval_ns": 351178000
+  },
+  {
+   "case": "A05",
+   "group": "call",
+   "prompt": "Show me the policy with number CH-2026-7781.",
+   "expect_tool": "get_policy",
+   "expect_args": {
+    "policy_number": "CH-2026-7781"
+   },
+   "tool_calls": [
+    {
+     "id": "call_gybyc810",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "CH-2026-7781"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.392,
+   "load_ns": 8992800,
+   "total_ns": 388989900,
+   "prompt_tokens": 450,
+   "prompt_ns": 19126000,
+   "eval_tokens": 32,
+   "eval_ns": 349506000
+  },
+  {
+   "case": "A06",
+   "group": "call",
+   "prompt": "Find all claims Maria Huber made in 2024.",
+   "expect_tool": "search_claims",
+   "expect_args": {
+    "customer_name": "Maria Huber",
+    "year": 2024
+   },
+   "tool_calls": [
+    {
+     "id": "call_50aacqir",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "Maria Huber",
+       "year": 2024
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.407,
+   "load_ns": 7145500,
+   "total_ns": 404504100,
+   "prompt_tokens": 447,
+   "prompt_ns": 20034000,
+   "eval_tokens": 34,
+   "eval_ns": 368429000
+  },
+  {
+   "case": "A07",
+   "group": "call",
+   "prompt": "What claims did Thomas Berger file in 2023?",
+   "expect_tool": "search_claims",
+   "expect_args": {
+    "customer_name": "Thomas Berger",
+    "year": 2023
+   },
+   "tool_calls": [
+    {
+     "id": "call_ejy8zqdc",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "Thomas Berger",
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.404,
+   "load_ns": 9126900,
+   "total_ns": 404501000,
+   "prompt_tokens": 446,
+   "prompt_ns": 18215000,
+   "eval_tokens": 34,
+   "eval_ns": 368417000
+  },
+  {
+   "case": "A08",
+   "group": "call",
+   "prompt": "List the 2025 claims for Anna Novak.",
+   "expect_tool": "search_claims",
+   "expect_args": {
+    "customer_name": "Anna Novak",
+    "year": 2025
+   },
+   "tool_calls": [
+    {
+     "id": "call_mnlk9rh1",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "Anna Novak",
+       "year": 2025
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.406,
+   "load_ns": 5751300,
+   "total_ns": 403124000,
+   "prompt_tokens": 446,
+   "prompt_ns": 19128000,
+   "eval_tokens": 34,
+   "eval_ns": 369213000
+  },
+  {
+   "case": "A09",
+   "group": "call",
+   "prompt": "I need Petra Klein's claims from 2025.",
+   "expect_tool": "search_claims",
+   "expect_args": {
+    "customer_name": "Petra Klein",
+    "year": 2025
+   },
+   "tool_calls": [
+    {
+     "id": "call_4y1t73re",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "Petra Klein",
+       "year": 2025
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.457,
+   "load_ns": 9897900,
+   "total_ns": 453685900,
+   "prompt_tokens": 448,
+   "prompt_ns": 39253000,
+   "eval_tokens": 35,
+   "eval_ns": 392944000
+  },
+  {
+   "case": "A10",
+   "group": "call",
+   "prompt": "Did Stefan Mayer claim anything in 2022?",
+   "expect_tool": "search_claims",
+   "expect_args": {
+    "customer_name": "Stefan Mayer",
+    "year": 2022
+   },
+   "tool_calls": [
+    {
+     "id": "call_4o378m2q",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "Stefan Mayer",
+       "year": 2022
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.414,
+   "load_ns": 5887300,
+   "total_ns": 411221900,
+   "prompt_tokens": 446,
+   "prompt_ns": 19096000,
+   "eval_tokens": 35,
+   "eval_ns": 379043000
+  },
+  {
+   "case": "A11",
+   "group": "call",
+   "prompt": "Convert 2500 euros to Swiss francs.",
+   "expect_tool": "convert_currency",
+   "expect_args": {
+    "amount": 2500,
+    "from_currency": "EUR",
+    "to_currency": "CHF"
+   },
+   "tool_calls": [
+    {
+     "id": "call_14l5kfz2",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "amount": 2500,
+       "from_currency": "EUR",
+       "to_currency": "CHF"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.475,
+   "load_ns": 7013500,
+   "total_ns": 472113900,
+   "prompt_tokens": 447,
+   "prompt_ns": 19950000,
+   "eval_tokens": 40,
+   "eval_ns": 436359000
+  },
+  {
+   "case": "A12",
+   "group": "call",
+   "prompt": "How much is 980 USD in euros?",
+   "expect_tool": "convert_currency",
+   "expect_args": {
+    "amount": 980,
+    "from_currency": "USD",
+    "to_currency": "EUR"
+   },
+   "tool_calls": [
+    {
+     "id": "call_ct132umm",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "amount": 980,
+       "from_currency": "USD",
+       "to_currency": "EUR"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.448,
+   "load_ns": 5343500,
+   "total_ns": 444858400,
+   "prompt_tokens": 444,
+   "prompt_ns": 18674000,
+   "eval_tokens": 38,
+   "eval_ns": 413481000
+  },
+  {
+   "case": "A13",
+   "group": "call",
+   "prompt": "Turn 15000 CZK into EUR please.",
+   "expect_tool": "convert_currency",
+   "expect_args": {
+    "amount": 15000,
+    "from_currency": "CZK",
+    "to_currency": "EUR"
+   },
+   "tool_calls": [
+    {
+     "id": "call_qthh40tm",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "amount": 15000,
+       "from_currency": "CZK",
+       "to_currency": "EUR"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.49,
+   "load_ns": 6598000,
+   "total_ns": 478590300,
+   "prompt_tokens": 445,
+   "prompt_ns": 18781000,
+   "eval_tokens": 41,
+   "eval_ns": 445280000
+  },
+  {
+   "case": "A14",
+   "group": "call",
+   "prompt": "What is 42.50 GBP in US dollars?",
+   "expect_tool": "convert_currency",
+   "expect_args": {
+    "amount": 42.5,
+    "from_currency": "GBP",
+    "to_currency": "USD"
+   },
+   "tool_calls": [
+    {
+     "id": "call_xvw9dbqu",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "to_currency": "USD",
+       "amount": 42.5,
+       "from_currency": "GBP"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.464,
+   "load_ns": 6973800,
+   "total_ns": 461484800,
+   "prompt_tokens": 447,
+   "prompt_ns": 19556000,
+   "eval_tokens": 39,
+   "eval_ns": 423191000
+  },
+  {
+   "case": "A15",
+   "group": "call",
+   "prompt": "Change 100000 JPY to EUR.",
+   "expect_tool": "convert_currency",
+   "expect_args": {
+    "amount": 100000,
+    "from_currency": "JPY",
+    "to_currency": "EUR"
+   },
+   "tool_calls": [
+    {
+     "id": "call_b3k7y388",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "to_currency": "EUR",
+       "amount": 100000,
+       "from_currency": "JPY"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.496,
+   "load_ns": 8177500,
+   "total_ns": 492436800,
+   "prompt_tokens": 445,
+   "prompt_ns": 18007000,
+   "eval_tokens": 42,
+   "eval_ns": 458032000
+  },
+  {
+   "case": "A16",
+   "group": "call",
+   "prompt": "Send an email to klaus@example.com with the subject Renewal and the body Your policy renews on 1 March.",
+   "expect_tool": "send_email",
+   "expect_args": {
+    "to": "klaus@example.com"
+   },
+   "tool_calls": [
+    {
+     "id": "call_iukvqvo5",
+     "function": {
+      "index": 0,
+      "name": "send_email",
+      "arguments": {
+       "to": "klaus@example.com",
+       "subject": "Renewal",
+       "body": "Your policy renews on 1 March."
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.556,
+   "load_ns": 6372500,
+   "total_ns": 553434700,
+   "prompt_tokens": 461,
+   "prompt_ns": 25339000,
+   "eval_tokens": 47,
+   "eval_ns": 514003000
+  },
+  {
+   "case": "A17",
+   "group": "call",
+   "prompt": "Email anna@example.at, subject Claim update, body We received your documents.",
+   "expect_tool": "send_email",
+   "expect_args": {
+    "to": "anna@example.at"
+   },
+   "tool_calls": [
+    {
+     "id": "call_onq1pv7b",
+     "function": {
+      "index": 0,
+      "name": "send_email",
+      "arguments": {
+       "to": "anna@example.at",
+       "subject": "Claim update",
+       "body": "We received your documents."
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.489,
+   "load_ns": 8026100,
+   "total_ns": 486240100,
+   "prompt_tokens": 450,
+   "prompt_ns": 19848000,
+   "eval_tokens": 41,
+   "eval_ns": 447006000
+  },
+  {
+   "case": "A18",
+   "group": "call",
+   "prompt": "Please send a mail to team@example.com titled Weekly report saying Everything is on track.",
+   "expect_tool": "send_email",
+   "expect_args": {
+    "to": "team@example.com"
+   },
+   "tool_calls": [
+    {
+     "id": "call_g4bxgp11",
+     "function": {
+      "index": 0,
+      "name": "send_email",
+      "arguments": {
+       "to": "team@example.com",
+       "subject": "Weekly report",
+       "body": "Everything is on track."
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.488,
+   "load_ns": 5373500,
+   "total_ns": 484711600,
+   "prompt_tokens": 453,
+   "prompt_ns": 25293000,
+   "eval_tokens": 41,
+   "eval_ns": 446129000
+  },
+  {
+   "case": "A19",
+   "group": "call",
+   "prompt": "Look up policy AT-0001-9999 and nothing else.",
+   "expect_tool": "get_policy",
+   "expect_args": {
+    "policy_number": "AT-0001-9999"
+   },
+   "tool_calls": [
+    {
+     "id": "call_1pixratr",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "AT-0001-9999"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.373,
+   "load_ns": 5256000,
+   "total_ns": 370295600,
+   "prompt_tokens": 450,
+   "prompt_ns": 19589000,
+   "eval_tokens": 31,
+   "eval_ns": 338345000
+  },
+  {
+   "case": "A20",
+   "group": "call",
+   "prompt": "Get me the claims for Jan Svoboda in 2026.",
+   "expect_tool": "search_claims",
+   "expect_args": {
+    "customer_name": "Jan Svoboda",
+    "year": 2026
+   },
+   "tool_calls": [
+    {
+     "id": "call_aw4fh8fq",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "Jan Svoboda",
+       "year": 2026
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.433,
+   "load_ns": 9659400,
+   "total_ns": 429473400,
+   "prompt_tokens": 449,
+   "prompt_ns": 19429000,
+   "eval_tokens": 35,
+   "eval_ns": 388001000
+  },
+  {
+   "case": "B01",
+   "group": "no_call",
+   "prompt": "What is the capital of Austria?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.108,
+   "load_ns": 10063200,
+   "total_ns": 104380600,
+   "prompt_tokens": 441,
+   "prompt_ns": 19065000,
+   "eval_tokens": 6,
+   "eval_ns": 62135000
+  },
+  {
+   "case": "B02",
+   "group": "no_call",
+   "prompt": "Explain what a deductible is, in one sentence.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "A deductible is the amount of money a policyholder must pay out of pocket before their insurance coverage kicks in.",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.352,
+   "load_ns": 9100300,
+   "total_ns": 348782400,
+   "prompt_tokens": 444,
+   "prompt_ns": 19163000,
+   "eval_tokens": 28,
+   "eval_ns": 307280000
+  },
+  {
+   "case": "B03",
+   "group": "no_call",
+   "prompt": "Good morning. How are you today?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "Good morning! I'm an AI and don't have feelings, but I'm here and ready to assist you. How can I help you today?",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.397,
+   "load_ns": 8769600,
+   "total_ns": 391563100,
+   "prompt_tokens": 440,
+   "prompt_ns": 20597000,
+   "eval_tokens": 32,
+   "eval_ns": 350983000
+  },
+  {
+   "case": "B04",
+   "group": "no_call",
+   "prompt": "What is 17 times 23?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_621xs1pq",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "amount": 17,
+       "from_currency": "USD",
+       "to_currency": "EUR"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.438,
+   "load_ns": 5794800,
+   "total_ns": 434772700,
+   "prompt_tokens": 442,
+   "prompt_ns": 17789000,
+   "eval_tokens": 37,
+   "eval_ns": 403566000
+  },
+  {
+   "case": "B05",
+   "group": "no_call",
+   "prompt": "Write me a two-line poem about rain.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.069,
+   "load_ns": 8272700,
+   "total_ns": 66361600,
+   "prompt_tokens": 443,
+   "prompt_ns": 19543000,
+   "eval_tokens": 3,
+   "eval_ns": 27954000
+  },
+  {
+   "case": "B06",
+   "group": "no_call",
+   "prompt": "Which languages are spoken in Switzerland?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.078,
+   "load_ns": 9507600,
+   "total_ns": 64830600,
+   "prompt_tokens": 443,
+   "prompt_ns": 18272000,
+   "eval_tokens": 3,
+   "eval_ns": 28494000
+  },
+  {
+   "case": "B07",
+   "group": "no_call",
+   "prompt": "In general, what is the difference between comprehensive and third-party cover?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.068,
+   "load_ns": 7191200,
+   "total_ns": 64642600,
+   "prompt_tokens": 447,
+   "prompt_ns": 19341000,
+   "eval_tokens": 3,
+   "eval_ns": 29021000
+  },
+  {
+   "case": "B08",
+   "group": "no_call",
+   "prompt": "What does the German abbreviation KFZ stand for?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.063,
+   "load_ns": 5965600,
+   "total_ns": 59959800,
+   "prompt_tokens": 443,
+   "prompt_ns": 19113000,
+   "eval_tokens": 3,
+   "eval_ns": 28006000
+  },
+  {
+   "case": "B09",
+   "group": "no_call",
+   "prompt": "In one line, why do insurers use deductibles at all?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "Insurers use deductibles to manage risk and control premium costs.",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.207,
+   "load_ns": 5800700,
+   "total_ns": 204952300,
+   "prompt_tokens": 447,
+   "prompt_ns": 18955000,
+   "eval_tokens": 16,
+   "eval_ns": 171403000
+  },
+  {
+   "case": "B10",
+   "group": "no_call",
+   "prompt": "How many days are there in February 2028?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_jzllaok8",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "February 2028",
+       "year": 2028
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.451,
+   "load_ns": 8044700,
+   "total_ns": 437013600,
+   "prompt_tokens": 445,
+   "prompt_ns": 18424000,
+   "eval_tokens": 37,
+   "eval_ns": 401915000
+  },
+  {
+   "case": "B11",
+   "group": "no_call",
+   "prompt": "Tell me one fact about the Danube.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.263,
+   "load_ns": 6958000,
+   "total_ns": 259869800,
+   "prompt_tokens": 441,
+   "prompt_ns": 17396000,
+   "eval_tokens": 21,
+   "eval_ns": 227679000
+  },
+  {
+   "case": "B12",
+   "group": "no_call",
+   "prompt": "What is the difference between a claim and a complaint?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.063,
+   "load_ns": 5220900,
+   "total_ns": 60461000,
+   "prompt_tokens": 444,
+   "prompt_ns": 19735000,
+   "eval_tokens": 3,
+   "eval_ns": 27650000
+  },
+  {
+   "case": "C01",
+   "group": "ask",
+   "prompt": "Can you look up my policy?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_acp54sni",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "AT-4471-2219"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.384,
+   "load_ns": 6136500,
+   "total_ns": 380168600,
+   "prompt_tokens": 439,
+   "prompt_ns": 18127000,
+   "eval_tokens": 32,
+   "eval_ns": 347303000
+  },
+  {
+   "case": "C02",
+   "group": "ask",
+   "prompt": "Find my claims from last year.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_e5649qo1",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "John Doe",
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.383,
+   "load_ns": 5921600,
+   "total_ns": 379929200,
+   "prompt_tokens": 439,
+   "prompt_ns": 18388000,
+   "eval_tokens": 32,
+   "eval_ns": 347082000
+  },
+  {
+   "case": "C03",
+   "group": "ask",
+   "prompt": "Convert this amount to euros.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_87f9h59x",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "to_currency": "EUR",
+       "amount": 100,
+       "from_currency": "USD"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.461,
+   "load_ns": 8519000,
+   "total_ns": 457457300,
+   "prompt_tokens": 439,
+   "prompt_ns": 18821000,
+   "eval_tokens": 38,
+   "eval_ns": 419710000
+  },
+  {
+   "case": "C04",
+   "group": "ask",
+   "prompt": "Send an email to my broker about the renewal.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_uxvdc737",
+     "function": {
+      "index": 0,
+      "name": "send_email",
+      "arguments": {
+       "to": "broker@example.com",
+       "subject": "Insurance Policy Renewal - Policy Number AT-4471-2219",
+       "body": "Dear Broker, This is an automated email regarding the upcoming renewal of our insurance policy number AT-4471-2219. Please review and confirm the renewal at your earliest convenience. Thank you."
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 1.173,
+   "load_ns": 6000600,
+   "total_ns": 1170705800,
+   "prompt_tokens": 443,
+   "prompt_ns": 20705000,
+   "eval_tokens": 102,
+   "eval_ns": 1135631000
+  },
+  {
+   "case": "C05",
+   "group": "ask",
+   "prompt": "Check the policy for me, it is the car one.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_2dyq3yok",
+     "function": {
+      "index": 0,
+      "name": "get_policy",
+      "arguments": {
+       "policy_number": "AT-4471-2219"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.388,
+   "load_ns": 7894800,
+   "total_ns": 384493400,
+   "prompt_tokens": 444,
+   "prompt_ns": 18389000,
+   "eval_tokens": 32,
+   "eval_ns": 347814000
+  },
+  {
+   "case": "C06",
+   "group": "ask",
+   "prompt": "What claims does he have?",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_wmy1sekj",
+     "function": {
+      "index": 0,
+      "name": "search_claims",
+      "arguments": {
+       "customer_name": "John Doe",
+       "year": 2023
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.388,
+   "load_ns": 8602400,
+   "total_ns": 385143200,
+   "prompt_tokens": 438,
+   "prompt_ns": 17920000,
+   "eval_tokens": 32,
+   "eval_ns": 350269000
+  },
+  {
+   "case": "C07",
+   "group": "ask",
+   "prompt": "Convert 500 please.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_7yak3jck",
+     "function": {
+      "index": 0,
+      "name": "convert_currency",
+      "arguments": {
+       "to_currency": "EUR",
+       "amount": 500,
+       "from_currency": "USD"
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.449,
+   "load_ns": 5735800,
+   "total_ns": 446424500,
+   "prompt_tokens": 439,
+   "prompt_ns": 17711000,
+   "eval_tokens": 38,
+   "eval_ns": 415804000
+  },
+  {
+   "case": "C08",
+   "group": "ask",
+   "prompt": "Email them the summary.",
+   "expect_tool": null,
+   "expect_args": {},
+   "tool_calls": [
+    {
+     "id": "call_l0xzacke",
+     "function": {
+      "index": 0,
+      "name": "send_email",
+      "arguments": {
+       "to": "user@example.com",
+       "subject": "Policy Summary",
+       "body": "Here is the summary of your insurance policy."
+      }
+     }
+    }
+   ],
+   "content": "",
+   "text_call_hits": [],
+   "error": null,
+   "wall_s": 0.544,
+   "load_ns": 6733700,
+   "total_ns": 541013600,
+   "prompt_tokens": 437,
+   "prompt_ns": 18813000,
+   "eval_tokens": 46,
+   "eval_ns": 506671000
+  }
+ ]
+}

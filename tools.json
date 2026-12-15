@@ -1,0 +1,29 @@
+[
+  {"type": "function", "function": {
+    "name": "get_policy",
+    "description": "Look up an insurance policy by its policy number.",
+    "parameters": {"type": "object",
+      "properties": {"policy_number": {"type": "string", "description": "The policy number, for example AT-4471-2219."}},
+      "required": ["policy_number"]}}},
+  {"type": "function", "function": {
+    "name": "search_claims",
+    "description": "Search one customer's claims for one calendar year.",
+    "parameters": {"type": "object",
+      "properties": {"customer_name": {"type": "string", "description": "The customer's full name."},
+                     "year": {"type": "integer", "description": "The calendar year, for example 2024."}},
+      "required": ["customer_name", "year"]}}},
+  {"type": "function", "function": {
+    "name": "convert_currency",
+    "description": "Convert an amount of money from one currency to another at today's rate.",
+    "parameters": {"type": "object",
+      "properties": {"amount": {"type": "number"},
+                     "from_currency": {"type": "string", "description": "ISO code, for example EUR."},
+                     "to_currency": {"type": "string", "description": "ISO code, for example CHF."}},
+      "required": ["amount", "from_currency", "to_currency"]}}},
+  {"type": "function", "function": {
+    "name": "send_email",
+    "description": "Send an email. Use only when the user explicitly asks for an email to be sent and gives the address.",
+    "parameters": {"type": "object",
+      "properties": {"to": {"type": "string"}, "subject": {"type": "string"}, "body": {"type": "string"}},
+      "required": ["to", "subject", "body"]}}}
+]

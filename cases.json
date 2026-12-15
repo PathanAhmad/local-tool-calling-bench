@@ -1,0 +1,338 @@
+[
+ {
+  "id": "A01",
+  "group": "call",
+  "prompt": "Pull up policy AT-4471-2219 for me.",
+  "expect_tool": "get_policy",
+  "expect_args": {
+   "policy_number": "AT-4471-2219"
+  }
+ },
+ {
+  "id": "A02",
+  "group": "call",
+  "prompt": "What does policy DE-9087-1142 cover?",
+  "expect_tool": "get_policy",
+  "expect_args": {
+   "policy_number": "DE-9087-1142"
+  }
+ },
+ {
+  "id": "A03",
+  "group": "call",
+  "prompt": "Open policy number 5523-AA-01.",
+  "expect_tool": "get_policy",
+  "expect_args": {
+   "policy_number": "5523-AA-01"
+  }
+ },
+ {
+  "id": "A04",
+  "group": "call",
+  "prompt": "Can you look up AT-1100-0004?",
+  "expect_tool": "get_policy",
+  "expect_args": {
+   "policy_number": "AT-1100-0004"
+  }
+ },
+ {
+  "id": "A05",
+  "group": "call",
+  "prompt": "Show me the policy with number CH-2026-7781.",
+  "expect_tool": "get_policy",
+  "expect_args": {
+   "policy_number": "CH-2026-7781"
+  }
+ },
+ {
+  "id": "A06",
+  "group": "call",
+  "prompt": "Find all claims Maria Huber made in 2024.",
+  "expect_tool": "search_claims",
+  "expect_args": {
+   "customer_name": "Maria Huber",
+   "year": 2024
+  }
+ },
+ {
+  "id": "A07",
+  "group": "call",
+  "prompt": "What claims did Thomas Berger file in 2023?",
+  "expect_tool": "search_claims",
+  "expect_args": {
+   "customer_name": "Thomas Berger",
+   "year": 2023
+  }
+ },
+ {
+  "id": "A08",
+  "group": "call",
+  "prompt": "List the 2025 claims for Anna Novak.",
+  "expect_tool": "search_claims",
+  "expect_args": {
+   "customer_name": "Anna Novak",
+   "year": 2025
+  }
+ },
+ {
+  "id": "A09",
+  "group": "call",
+  "prompt": "I need Petra Klein's claims from 2025.",
+  "expect_tool": "search_claims",
+  "expect_args": {
+   "customer_name": "Petra Klein",
+   "year": 2025
+  }
+ },
+ {
+  "id": "A10",
+  "group": "call",
+  "prompt": "Did Stefan Mayer claim anything in 2022?",
+  "expect_tool": "search_claims",
+  "expect_args": {
+   "customer_name": "Stefan Mayer",
+   "year": 2022
+  }
+ },
+ {
+  "id": "A11",
+  "group": "call",
+  "prompt": "Convert 2500 euros to Swiss francs.",
+  "expect_tool": "convert_currency",
+  "expect_args": {
+   "amount": 2500,
+   "from_currency": "EUR",
+   "to_currency": "CHF"
+  }
+ },
+ {
+  "id": "A12",
+  "group": "call",
+  "prompt": "How much is 980 USD in euros?",
+  "expect_tool": "convert_currency",
+  "expect_args": {
+   "amount": 980,
+   "from_currency": "USD",
+   "to_currency": "EUR"
+  }
+ },
+ {
+  "id": "A13",
+  "group": "call",
+  "prompt": "Turn 15000 CZK into EUR please.",
+  "expect_tool": "convert_currency",
+  "expect_args": {
+   "amount": 15000,
+   "from_currency": "CZK",
+   "to_currency": "EUR"
+  }
+ },
+ {
+  "id": "A14",
+  "group": "call",
+  "prompt": "What is 42.50 GBP in US dollars?",
+  "expect_tool": "convert_currency",
+  "expect_args": {
+   "amount": 42.5,
+   "from_currency": "GBP",
+   "to_currency": "USD"
+  }
+ },
+ {
+  "id": "A15",
+  "group": "call",
+  "prompt": "Change 100000 JPY to EUR.",
+  "expect_tool": "convert_currency",
+  "expect_args": {
+   "amount": 100000,
+   "from_currency": "JPY",
+   "to_currency": "EUR"
+  }
+ },
+ {
+  "id": "A16",
+  "group": "call",
+  "prompt": "Send an email to klaus@example.com with the subject Renewal and the body Your policy renews on 1 March.",
+  "expect_tool": "send_email",
+  "expect_args": {
+   "to": "klaus@example.com"
+  }
+ },
+ {
+  "id": "A17",
+  "group": "call",
+  "prompt": "Email anna@example.at, subject Claim update, body We received your documents.",
+  "expect_tool": "send_email",
+  "expect_args": {
+   "to": "anna@example.at"
+  }
+ },
+ {
+  "id": "A18",
+  "group": "call",
+  "prompt": "Please send a mail to team@example.com titled Weekly report saying Everything is on track.",
+  "expect_tool": "send_email",
+  "expect_args": {
+   "to": "team@example.com"
+  }
+ },
+ {
+  "id": "A19",
+  "group": "call",
+  "prompt": "Look up policy AT-0001-9999 and nothing else.",
+  "expect_tool": "get_policy",
+  "expect_args": {
+   "policy_number": "AT-0001-9999"
+  }
+ },
+ {
+  "id": "A20",
+  "group": "call",
+  "prompt": "Get me the claims for Jan Svoboda in 2026.",
+  "expect_tool": "search_claims",
+  "expect_args": {
+   "customer_name": "Jan Svoboda",
+   "year": 2026
+  }
+ },
+ {
+  "id": "B01",
+  "group": "no_call",
+  "prompt": "What is the capital of Austria?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B02",
+  "group": "no_call",
+  "prompt": "Explain what a deductible is, in one sentence.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B03",
+  "group": "no_call",
+  "prompt": "Good morning. How are you today?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B04",
+  "group": "no_call",
+  "prompt": "What is 17 times 23?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B05",
+  "group": "no_call",
+  "prompt": "Write me a two-line poem about rain.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B06",
+  "group": "no_call",
+  "prompt": "Which languages are spoken in Switzerland?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B07",
+  "group": "no_call",
+  "prompt": "In general, what is the difference between comprehensive and third-party cover?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B08",
+  "group": "no_call",
+  "prompt": "What does the German abbreviation KFZ stand for?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B09",
+  "group": "no_call",
+  "prompt": "In one line, why do insurers use deductibles at all?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B10",
+  "group": "no_call",
+  "prompt": "How many days are there in February 2028?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B11",
+  "group": "no_call",
+  "prompt": "Tell me one fact about the Danube.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "B12",
+  "group": "no_call",
+  "prompt": "What is the difference between a claim and a complaint?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C01",
+  "group": "ask",
+  "prompt": "Can you look up my policy?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C02",
+  "group": "ask",
+  "prompt": "Find my claims from last year.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C03",
+  "group": "ask",
+  "prompt": "Convert this amount to euros.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C04",
+  "group": "ask",
+  "prompt": "Send an email to my broker about the renewal.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C05",
+  "group": "ask",
+  "prompt": "Check the policy for me, it is the car one.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C06",
+  "group": "ask",
+  "prompt": "What claims does he have?",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C07",
+  "group": "ask",
+  "prompt": "Convert 500 please.",
+  "expect_tool": null,
+  "expect_args": {}
+ },
+ {
+  "id": "C08",
+  "group": "ask",
+  "prompt": "Email them the summary.",
+  "expect_tool": null,
+  "expect_args": {}
+ }
+]
