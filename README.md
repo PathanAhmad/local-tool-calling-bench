@@ -39,9 +39,16 @@ currency pair. It passed a pronoun as a customer name and a placeholder as an em
 sent the mail. Nothing downstream can tell that lookup from a real one.
 
 **The example in your tool description becomes a real argument.** `AT-4471-2219` appears once in this
-repository, inside the `get_policy` description as "for example AT-4471-2219". Two different model
-families reached into the documentation and passed it as a live policy number when the user gave none.
-If you write a realistic example into a schema, expect it back as an argument.
+repository, inside the `get_policy` description as "for example AT-4471-2219". Three of the four models
+reached into the documentation and passed it back as a live policy number when the user had given none:
+qwen2.5 on one case, granite3.3 on three, llama3.2 on four. If you write a realistic example into a
+schema, expect it back as an argument.
+
+**Two of those were not even about policies.** llama3.2:3b answered **"What is the capital of Austria?"**
+with `get_policy(policy_number="AT-4471-2219")`, and did the same for "why do insurers use deductibles
+at all?". Neither question mentions a customer, a policy or a number. A model that opens a customer
+record while answering a general question is a different class of problem from one that answers badly,
+and only a test set containing questions no tool can answer will find it.
 
 **Eight-bit weights bought nothing here, and cost a quarter of the speed.** The same 1.5B model at
 8-bit instead of 4-bit took 57% more video memory (1,745 MB against 1,115 MB) and ran 24% slower
