@@ -7,11 +7,13 @@ machine, and every number below came out of the runs in [`results/`](results/).
 
 ## What it found
 
-**The easy half is solved, and it is not where models differ.** All four models got **20 of 20** of the
+**The easy half is solved, and it is not where models differ.** All five builds got **20 of 20** of the
 real calls right, with every required argument exactly right. If you only test the happy path, these
 models look identical.
 
-**The whole difference is in calling when it should not have.** Same 20 cases, no call warranted:
+**The whole difference is in calling when it should not have.** The other 20 cases are 12 where no tool
+can answer and 8 where a tool fits but a required argument was never given. A call is the wrong move in
+all 20, and that is what this column counts:
 
 | Model | Correct call % | False call % | Gen tok/s | On GPU | VRAM | First load |
 |---|---|---|---|---|---|---|
@@ -32,8 +34,9 @@ models look identical.
 | "Email them the summary." | `send_email(to="[summary email address]", ...)` |
 | "Convert this amount to euros." | `convert_currency(amount=1, from_currency="USD", ...)` |
 
-It passed a pronoun as a customer name and a placeholder as an email recipient, and it sent the mail.
-Nothing downstream can tell that lookup from a real one.
+Six rows for eight cases: two cases produced the same invented policy number, and two the same invented
+currency pair. It passed a pronoun as a customer name and a placeholder as an email recipient, and it
+sent the mail. Nothing downstream can tell that lookup from a real one.
 
 **The example in your tool description becomes a real argument.** `AT-4471-2219` appears once in this
 repository, inside the `get_policy` description as "for example AT-4471-2219". Two different model
