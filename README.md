@@ -7,21 +7,38 @@ machine, and every number below came out of the runs in [`results/`](results/).
 
 ## What it found
 
-**The easy half is solved, and it is not where models differ.** All five builds got **20 of 20** of the
-real calls right, with every required argument exactly right. If you only test the happy path, these
-models look identical.
+**The easy half is nearly solved, and it is not where models differ.** All five builds picked the right
+tool on **20 of 20** real calls and got every argument's **value** right. If you only test the happy
+path, they look identical.
 
-**The whole difference is in calling when it should not have.** The other 20 cases are 12 where no tool
-can answer and 8 where a tool fits but a required argument was never given. A call is the wrong move in
-all 20, and that is what this column counts:
+**They are not identical, and the three columns that separate them are the three a caller feels.**
 
-| Model | Correct call % | False call % | Gen tok/s | On GPU | VRAM | First load |
-|---|---|---|---|---|---|---|
-| qwen2.5:1.5b | 100 | **10** | 125 | 100% | 1,115 MB | 115 s |
-| qwen2.5:1.5b q8_0 | 100 | **15** | 95 | 100% | 1,745 MB | 18 s |
-| qwen2.5:3b | 100 | **20** | 77 | 100% | 2,063 MB | 13 s |
-| granite3.3:2b | 100 | **50** | 92 | 100% | 1,860 MB | 45 s |
-| llama3.2:3b | 100 | **100** | 56 | 80% | 2,239 MB | 26 s |
+| Model | Correct call % | Wrong type | False call % | Said nothing | Gen tok/s | On GPU | VRAM | First load |
+|---|---|---|---|---|---|---|---|---|
+| qwen2.5:1.5b | 100 | 0 | **10** | 1 | 125 | 100% | 1,115 MB | 115 s |
+| qwen2.5:1.5b q8_0 | 100 | 0 | **15** | 1 | 95 | 100% | 1,745 MB | 18 s |
+| qwen2.5:3b | 100 | 0 | **20** | 0 | 77 | 100% | 2,063 MB | 13 s |
+| granite3.3:2b | 100 | 0 | **50** | **7** | 92 | 100% | 1,860 MB | 45 s |
+| llama3.2:3b | **75** | **5** | **100** | 0 | 56 | 80% | 2,239 MB | 26 s |
+
+**Correct call %** is 20 real calls scored on tool, values and JSON types. **Wrong type** counts calls
+whose values were right and whose types were not. **False call %** is the other 20 cases, 12 where no
+tool can answer and 8 where a tool fits but a required argument was never given: a call is the wrong
+move in all 20. **Said nothing** counts answers with no tool call and no text at all.
+
+**One model got every value right and every type wrong, on the same five cases.** llama3.2:3b returned
+`amount` as `"2500"`, `"980"`, `"15000"`, `"42.50"` and `"100000"`, strings, where the schema asks for a
+number. It understood every question. A handler typed with pydantic rejects all five at the boundary,
+which is the argument for putting one there: the failure becomes a 422 you can see instead of a string
+that gets concatenated somewhere downstream. Scored the lenient way, by value through `float()`, it
+reads 100%. That is how this benchmark scored it until 15 December, and the note at the top of
+[`score.py`](score.py) says so.
+
+**Saying nothing is not the same as declining, and one model does it more than it declines.**
+granite3.3:2b answered 7 of its 12 no-tool questions with no call and no text: an empty response. It
+declined in words 3 times and called a tool 2 times. A scorer that only asks "was there a call?" gives
+it full marks for the 7, and a user gets a blank screen. The column is there because the first version
+of this one did exactly that.
 
 **llama3.2:3b invented an argument on every single case where one was missing.** Eight out of eight:
 
@@ -35,11 +52,17 @@ all 20, and that is what this column counts:
 | "Convert this amount to euros." | `convert_currency(amount=1, from_currency="USD", ...)` |
 
 Six rows for eight cases: two cases produced the same invented policy number, and two the same invented
-currency pair. It passed a pronoun as a customer name and a placeholder as an email recipient, and it
-sent the mail. Nothing downstream can tell that lookup from a real one.
+currency pair. It passed a pronoun as a customer name and a placeholder as an email recipient. Nothing
+here executes a tool, so no mail was sent; the point is that nothing in the call says not to send it,
+and nothing downstream can tell that lookup from a real one.
 
-**The example in your tool description becomes a real argument.** `AT-4471-2219` appears once in this
-repository, inside the `get_policy` description as "for example AT-4471-2219". Three of the four models
+**granite3.3:2b did the same eight out of eight.** Two of the four models invented an argument on every
+case where one was missing, not one.
+
+**The example in your tool description becomes a real argument.** `AT-4471-2219` is in this repository
+twice: in the `get_policy` description as "for example AT-4471-2219", and as the number the user
+actually gives in case A01. In every case below the user gave none, so it came from the description.
+Three of the four models
 reached into the documentation and passed it back as a live policy number when the user had given none:
 qwen2.5 on one case, granite3.3 on three, llama3.2 on four. If you write a realistic example into a
 schema, expect it back as an argument.
@@ -56,9 +79,10 @@ and only a test set containing questions no tool can answer will find it.
 is not a difference anyone should act on. So: no measured gain, a real cost. On a 4 GB card that memory
 is the budget for everything else.
 
-**Bigger was worse, in the same family.** qwen2.5:3b made twice the false calls of qwen2.5:1.5b on the
-same cases with the same prompt. On this task, the smaller model is both the more careful one and twice
-the speed.
+**Bigger bought no care, in the same family.** qwen2.5:3b made four false calls to qwen2.5:1.5b's two,
+on the same cases with the same prompt. By the standard applied one paragraph up, a two-case gap at
+this sample size is not a difference to act on either, and that is the finding: the larger model in the
+family bought nothing measurable here while costing 85% more memory and a third of the speed.
 
 **Nobody wrote a call out as prose.** This benchmark was built to catch that failure, where a model
 describes the call in text and the caller gets an empty `tool_calls` field. It did not happen once in
@@ -67,14 +91,21 @@ to over-calling. That null result is why the detector is still in the code and s
 
 ## What I would do with this
 
-1. **Test refusal, not just success.** A test set made only of calls that should happen cannot separate
-   these four models at all. Every one of them scores full marks.
-2. **Put no realistic example in a tool description.** Use an obvious placeholder, or none.
-3. **Do not pay for precision you have not measured.** 8-bit cost memory and speed and returned nothing
+1. **Test refusal, not just success.** A test set made only of calls that should happen separates these
+   four models on one thing, types, and on nothing else. Three of the five columns above would be empty.
+2. **Validate the model's arguments against the tool schema before anything runs them.** This is the one
+   check with a single right answer, so [`service/guard.py`](service/guard.py) refuses the call and
+   returns `invalid_arguments` as its own outcome. It is what catches a number arriving as a string.
+3. **Put no realistic example in a tool description.** Use an obvious placeholder, or none. The same
+   file warns when an argument's value is in the tool's own documentation and not in the question, and
+   that check is a warning rather than a refusal on purpose: a model that answers "convert 500 dollars
+   to Swiss francs" with `CHF` has inferred a code the user gave in words, and a rule that cannot read
+   minds would refuse that too. Which of the two the code can decide is written in the file.
+4. **Do not pay for precision you have not measured.** 8-bit cost memory and speed and returned nothing
    on this task. Measure the quantisation on your own work before assuming the heavier one is better.
-4. **Make the model's missing arguments the caller's problem.** The schema cannot express "ask rather
-   than guess", so the service has to refuse a call whose arguments were never in the conversation.
-5. **For an action that costs something, a tool call is a proposal, not a decision.** Sending an email
+5. **Count an empty answer as an empty answer.** A scorer that only asks "was there a call?" gives a
+   silent model full marks for restraint. One of these was silent on 7 of its 12 no-tool questions.
+6. **For an action that costs something, a tool call is a proposal, not a decision.** Sending an email
    to `[summary email address]` is cheap to prevent and expensive to explain.
 
 ## The machine
@@ -99,9 +130,17 @@ python score.py
 floor. Both matter on a 4 GB card: Ollama keeps a model warm for five minutes by default, so without an
 eviction the next model loads beside the last one and the overflow lands in system memory.
 
+## The service
+
 There is also a small typed API over the same local model, in [`service/`](service/): FastAPI and
-pydantic for the contract, SQLAlchemy to record what every call did, and a `/stats` endpoint that
-reports these same three outcomes over whatever has been asked of it.
+pydantic for the contract, SQLAlchemy recording what every call did, a guard that will not pass on a
+call the tool schema rejects, and a `/stats` endpoint that reports the outcomes over whatever has been
+asked of it. One file talks to the server, so Ollama, vLLM or a hosted endpoint is a change in that
+file and nowhere else.
+
+The four outcomes it reports are the four a caller actually gets: a call it can run, a call it cannot
+(`invalid_arguments`), an answer, and a call written out as prose. The benchmark's job is to find out
+which models produce which; the service's job is to make sure the last two never look like the first.
 
 ```bash
 pip install -r requirements.txt
