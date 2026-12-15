@@ -7,7 +7,7 @@ A model that has been given tools can do five different things, and they cost di
 | What it does | What the caller gets |
 |---|---|
 | Makes the call | something to execute |
-| Makes it with the wrong type | something a typed handler rejects at the boundary |
+| Makes it with the wrong type | something that looks fine, because default validation coerces it |
 | Writes the call out as prose | text that looks right and executes nothing |
 | Calls when nothing was asked | something nobody asked for, executed |
 | Says nothing at all | a blank screen, scored as restraint by a careless scorer |

@@ -2,8 +2,11 @@
 
 The benchmark in this repository found two failures that a caller cannot see from the outside:
 
-  1. A model returned every currency amount as a string where the schema asks for a number. Every
-     value was right. A handler typed on the schema cannot take any of them.
+  1. A model returned the amount as a string on all five currency calls. Every value was right. This
+     is the one that hides: pydantic in its default mode coerces "2500" to 2500.0 and the request
+     sails through, so the model looks correct and the type error never surfaces. Only strict mode
+     rejects it, and a tool-calling loop rarely runs in strict mode. So this module checks the JSON
+     type against the tool schema itself, before anything is constructed.
   2. Models passed back the example out of a tool's own description as if the user had given it:
      `get_policy(policy_number="AT-4471-2219")` for "Can you look up my policy?", and twice for
      questions that were not about policies at all.

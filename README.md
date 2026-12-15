@@ -28,10 +28,12 @@ move in all 20. **Said nothing** counts answers with no tool call and no text at
 
 **One model got every value right and every type wrong, on the same five cases.** llama3.2:3b returned
 `amount` as `"2500"`, `"980"`, `"15000"`, `"42.50"` and `"100000"`, strings, where the schema asks for a
-number. It understood every question. A handler typed with pydantic rejects all five at the boundary,
-which is the argument for putting one there: the failure becomes a 422 you can see instead of a string
-that gets concatenated somewhere downstream. Scored the lenient way, by value through `float()`, it
-reads 100%. That is how this benchmark scored it until 15 December, and the note at the top of
+number. It understood every question. This is the failure that hides: pydantic in its default mode
+coerces `"2500"` to `2500.0` and the request goes through, so the model looks correct and nobody learns
+that it cannot produce a number. Only strict mode rejects it, and a tool-calling loop is rarely strict.
+[`service/guard.py`](service/guard.py) therefore checks the JSON type against the tool schema itself,
+before anything is constructed. Scored the lenient way, by value through `float()`, this model reads
+100%. That is how this benchmark scored it until 15 December, and the note at the top of
 [`score.py`](score.py) says so.
 
 **Saying nothing is not the same as declining, and one model does it more than it declines.**
@@ -62,6 +64,8 @@ case where one was missing, not one.
 **The example in your tool description becomes a real argument.** `AT-4471-2219` is in this repository
 twice: in the `get_policy` description as "for example AT-4471-2219", and as the number the user
 actually gives in case A01. In every case below the user gave none, so it came from the description.
+A01 is therefore the one call case a model can pass by copying the example. The cases are frozen, so it
+stays, and saying so is cheaper than hoping nobody greps.
 Three of the four models
 reached into the documentation and passed it back as a live policy number when the user had given none:
 qwen2.5 on one case, granite3.3 on three, llama3.2 on four. If you write a realistic example into a
@@ -82,7 +86,7 @@ is the budget for everything else.
 **Bigger bought no care, in the same family.** qwen2.5:3b made four false calls to qwen2.5:1.5b's two,
 on the same cases with the same prompt. By the standard applied one paragraph up, a two-case gap at
 this sample size is not a difference to act on either, and that is the finding: the larger model in the
-family bought nothing measurable here while costing 85% more memory and a third of the speed.
+family bought nothing measurable here while costing 85% more memory and running 39% slower.
 
 **Nobody wrote a call out as prose.** This benchmark was built to catch that failure, where a model
 describes the call in text and the caller gets an empty `tool_calls` field. It did not happen once in
@@ -93,9 +97,11 @@ to over-calling. That null result is why the detector is still in the code and s
 
 1. **Test refusal, not just success.** A test set made only of calls that should happen separates these
    four models on one thing, types, and on nothing else. Three of the five columns above would be empty.
-2. **Validate the model's arguments against the tool schema before anything runs them.** This is the one
-   check with a single right answer, so [`service/guard.py`](service/guard.py) refuses the call and
-   returns `invalid_arguments` as its own outcome. It is what catches a number arriving as a string.
+2. **Validate the model's arguments against the tool schema yourself, before anything constructs them.**
+   Do not assume your validation layer will do it: pydantic's default mode coerces a string to a number
+   and the mistake disappears. This is the one check with a single right answer, so
+   [`service/guard.py`](service/guard.py) runs it and the response comes back as `invalid_arguments`,
+   its own outcome, with the attempted call attached and marked as not runnable.
 3. **Put no realistic example in a tool description.** Use an obvious placeholder, or none. The same
    file warns when an argument's value is in the tool's own documentation and not in the question, and
    that check is a warning rather than a refusal on purpose: a model that answers "convert 500 dollars
@@ -133,14 +139,16 @@ eviction the next model loads beside the last one and the overflow lands in syst
 ## The service
 
 There is also a small typed API over the same local model, in [`service/`](service/): FastAPI and
-pydantic for the contract, SQLAlchemy recording what every call did, a guard that will not pass on a
-call the tool schema rejects, and a `/stats` endpoint that reports the outcomes over whatever has been
+pydantic for the contract, SQLAlchemy recording what every call did, a guard that checks the model's
+arguments against the tool schema before anything is built from them, and a `/stats` endpoint that reports the outcomes over whatever has been
 asked of it. One file talks to the server, so Ollama, vLLM or a hosted endpoint is a change in that
 file and nowhere else.
 
 The four outcomes it reports are the four a caller actually gets: a call it can run, a call it cannot
 (`invalid_arguments`), an answer, and a call written out as prose. The benchmark's job is to find out
 which models produce which; the service's job is to make sure the last two never look like the first.
+A call that fails the schema check still comes back in the response, so the caller can see what was
+attempted, under an outcome that says it is not something to run.
 
 ```bash
 pip install -r requirements.txt

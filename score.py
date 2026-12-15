@@ -52,8 +52,7 @@ def arg_match(expected, got):
     things. A model that returns 2500 as "2500" understood the question and still cannot be passed
     to a typed handler without coercion.
     """
-    missing_key = types_ok = True
-    missing_key = False
+    missing_key, types_ok = False, True
     for k, want in expected.items():
         if k in got:
             have = got[k]
